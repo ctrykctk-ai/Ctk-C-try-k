@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will You Be My Girlfriend? ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;
+ background:linear-gradient(135deg,#240b25,#681b49,#180b25);
+ color:white;font-family:sans-serif;
+ text-align:center;padding:20px;
+}
+.card{
+ width:100%;max-width:480px;
+ padding:35px 20px;border-radius:25px;
+ background:#ffffff16;
+ border:1px solid #ffffff35;
+ box-shadow:0 15px 50px #0006;
+}
+.heart{font-size:75px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+h1{color:#ffb6d5}
+p{line-height:2}
+button{
+ padding:14px 24px;border:0;
+ border-radius:30px;font-size:17px;
+ font-weight:bold;cursor:pointer;margin:8px;
+}
+.yes{background:#ff6fae;color:white}
+.no{background:white;color:#8b2456}
+#result{display:none;color:#ffc3dc;font-size:22px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="heart">💗</div>
+<h1>မမရေ... ❤️</h1>
+<h2>ကျတော်ချစ်သူ ဖြစ်ပေးမလား?</h2>
+<p>
+မနဲ့တွေ့ပြီးကတည်းက<br>
+ကျနေ့ရက်တွေ ပိုလှလာတယ်။<br>
+မရဲ့အပြုံးလေးကို နေ့တိုင်းမြင်ချင်တယ်။<br>
+ကျတော်ရဲ့အချစ်ဆုံးလေး ဖြစ်ပေးနိုင်မလား။ 🥺
+</p>
+
+<button class="yes" id="yes">YES! ❤️</button>
+<button class="no" id="no">စဉ်းစားဦးမယ် 🙈</button>
+
+<div id="result">
+<h2>YAYYYY! 🥹💖</h2>
+ကျတော်အရမ်းပျော်သွားပြီ။<br>
+I LOVE YOU! 🌹
+</div>
+</div>
+
+<script>
+// Google Apps Script URL ထည့်ပါ
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbwKopYeIdlRFr8Fo5ZAXf9m9271s2rgSBzXMnWNBWsa8nvlwHMP5FrzPQMzQ2Bw4KP-/exec";
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const result=document.getElementById("result");
+
+yes.onclick=async()=>{
+ result.style.display="block";
+ no.style.display="none";
+ yes.style.display="none";
+
+ const data={
+  answer:"YES ❤️",
+  
+  for:"မမ",
+  timestamp:new Date().toISOString(),
+  page:location.href
+ };
+
+ if(GOOGLE_SCRIPT_URL.startsWith("https://")){
+  try{
+   await fetch(GOOGLE_SCRIPT_URL,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(data)
+   });
+  }catch(e){
+   console.error(e);
+  }
+ }
+};
+
+function escapeButton(){
+ no.style.transition="transform .2s,opacity .4s";
+ no.style.transform=
+ `translate(${Math.random()*180-90}px,
+ ${Math.random()*120-60}px)`;
+ no.style.opacity="0";
+ setTimeout(()=>no.style.display="none",450);
+}
+
+no.addEventListener("pointerenter",escapeButton);
+no.addEventListener("touchstart",escapeButton);
+</script>
+</body>
+</html>
